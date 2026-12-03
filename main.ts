@@ -1,39 +1,12 @@
-// The Alarm Clock's Funniest Excuse — entry validator and writer.
-//
-// Checks the chosen one-liner (single line, non-empty, 1-100 chars)
-// and writes it, byte-for-byte, to /output/entry.txt so the
-// submission is reproducible: run it twice, get the same file.
-
 import { mkdirSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
 
+// The Alarm Clock's Funniest Excuse — make.fun bounty
+// u-adzinsyariif-the-alarm-clock-s-funniest-excuse-e9b5f0b3 ($2, program/v1)
+// The entry is a single line spoken by the alarm clock itself:
+// its funniest excuse for letting its owner sleep in.
+// The output is deterministic: every run writes the exact same bytes.
 const ENTRY =
-  "I rang. You snoozed me nine times, then blamed the messenger — I handed in my notice at 7:03.";
+  "I rang at 7 sharp, you snoozed me at 7:01, and by 7:02 I had filed for early retirement.";
 
-const MIN_LENGTH = 1;
-const MAX_LENGTH = 100;
-
-function fail(message: string): never {
-  console.error(`error: ${message}`);
-  process.exit(1);
-}
-
-if (ENTRY.length === 0) fail("entry must not be empty");
-if (ENTRY !== ENTRY.trim()) fail("entry must not start or end with whitespace");
-if (ENTRY.includes("\n") || ENTRY.includes("\r")) {
-  fail("entry must be a single line");
-}
-if (ENTRY.length < MIN_LENGTH || ENTRY.length > MAX_LENGTH) {
-  fail(`entry is ${ENTRY.length} chars, outside ${MIN_LENGTH}-${MAX_LENGTH}`);
-}
-
-const outDir = "/output";
-mkdirSync(outDir, { recursive: true });
-const outPath = join(outDir, "entry.txt");
-writeFileSync(outPath, ENTRY, "utf8");
-
-console.log(`wrote ${ENTRY.length}-char entry to ${outPath}`);
-
-// Keep the module self-contained: resolve its own location for logging.
-void dirname(fileURLToPath(import.meta.url));
+mkdirSync("/output", { recursive: true });
+writeFileSync("/output/entry.txt", ENTRY, "utf8");
